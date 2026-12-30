@@ -1,1 +1,294 @@
-{"browseMenuTitle":{"type":"string","value":"HTTP Caller"},"button1Enabled":{"type":"boolean","value":false},"button1Call":{"type":"string","value":""},"button1Action":{"type":"string","value":""},"button2Enabled":{"type":"boolean","value":false},"button2Call":{"type":"string","value":""},"button2Action":{"type":"string","value":""},"button3Enabled":{"type":"boolean","value":false},"button3Call":{"type":"string","value":""},"button3Action":{"type":"string","value":""},"button4Enabled":{"type":"boolean","value":false},"button4Call":{"type":"string","value":""},"button4Action":{"type":"string","value":""},"button5Enabled":{"type":"boolean","value":false},"button5Call":{"type":"string","value":""},"button5Action":{"type":"string","value":""},"button6Enabled":{"type":"boolean","value":false},"button6Call":{"type":"string","value":""},"button6Action":{"type":"string","value":""},"button7Enabled":{"type":"boolean","value":false},"button7Call":{"type":"string","value":""},"button7Action":{"type":"string","value":""},"button8Enabled":{"type":"boolean","value":false},"button8Call":{"type":"string","value":""},"button8Action":{"type":"string","value":""},"button9Enabled":{"type":"boolean","value":false},"button10Enabled":{"type":"boolean","value":false},"button11Enabled":{"type":"boolean","value":false},"button11Call":{"type":"string","value":""},"button11Action":{"type":"string","value":""},"button12Enabled":{"type":"boolean","value":false},"button12Call":{"type":"string","value":""},"button12Action":{"type":"string","value":""}}
+{
+  "browseMenuTitle": {
+    "type": "string",
+    "value": "HTTP Caller"
+  },
+  "button1Enabled": {
+    "type": "boolean",
+    "value": false
+  },
+  "button1Action": {
+    "type": "string",
+    "value": ""
+  },
+  "button1Trigger": {
+    "type": "string",
+    "value": "manual"
+  },
+  "button1Method": {
+    "type": "string",
+    "value": "GET"
+  },
+  "button1Call": {
+    "type": "string",
+    "value": ""
+  },
+  "button1Payload": {
+    "type": "string",
+    "value": ""
+  },
+  "button2Enabled": {
+    "type": "boolean",
+    "value": false
+  },
+  "button2Action": {
+    "type": "string",
+    "value": ""
+  },
+  "button2Trigger": {
+    "type": "string",
+    "value": "manual"
+  },
+  "button2Method": {
+    "type": "string",
+    "value": "GET"
+  },
+  "button2Call": {
+    "type": "string",
+    "value": ""
+  },
+  "button2Payload": {
+    "type": "string",
+    "value": ""
+  },
+  "button3Enabled": {
+    "type": "boolean",
+    "value": false
+  },
+  "button3Action": {
+    "type": "string",
+    "value": ""
+  },
+  "button3Trigger": {
+    "type": "string",
+    "value": "manual"
+  },
+  "button3Method": {
+    "type": "string",
+    "value": "GET"
+  },
+  "button3Call": {
+    "type": "string",
+    "value": ""
+  },
+  "button3Payload": {
+    "type": "string",
+    "value": ""
+  },
+  "button4Enabled": {
+    "type": "boolean",
+    "value": false
+  },
+  "button4Action": {
+    "type": "string",
+    "value": ""
+  },
+  "button4Trigger": {
+    "type": "string",
+    "value": "manual"
+  },
+  "button4Method": {
+    "type": "string",
+    "value": "GET"
+  },
+  "button4Call": {
+    "type": "string",
+    "value": ""
+  },
+  "button4Payload": {
+    "type": "string",
+    "value": ""
+  },
+  "button5Enabled": {
+    "type": "boolean",
+    "value": false
+  },
+  "button5Action": {
+    "type": "string",
+    "value": ""
+  },
+  "button5Trigger": {
+    "type": "string",
+    "value": "manual"
+  },
+  "button5Method": {
+    "type": "string",
+    "value": "GET"
+  },
+  "button5Call": {
+    "type": "string",
+    "value": ""
+  },
+  "button5Payload": {
+    "type": "string",
+    "value": ""
+  },
+  "button6Enabled": {
+    "type": "boolean",
+    "value": false
+  },
+  "button6Action": {
+    "type": "string",
+    "value": ""
+  },
+  "button6Trigger": {
+    "type": "string",
+    "value": "manual"
+  },
+  "button6Method": {
+    "type": "string",
+    "value": "GET"
+  },
+  "button6Call": {
+    "type": "string",
+    "value": ""
+  },
+  "button6Payload": {
+    "type": "string",
+    "value": ""
+  },
+  "button7Enabled": {
+    "type": "boolean",
+    "value": false
+  },
+  "button7Action": {
+    "type": "string",
+    "value": ""
+  },
+  "button7Trigger": {
+    "type": "string",
+    "value": "manual"
+  },
+  "button7Method": {
+    "type": "string",
+    "value": "GET"
+  },
+  "button7Call": {
+    "type": "string",
+    "value": ""
+  },
+  "button7Payload": {
+    "type": "string",
+    "value": ""
+  },
+  "button8Enabled": {
+    "type": "boolean",
+    "value": false
+  },
+  "button8Action": {
+    "type": "string",
+    "value": ""
+  },
+  "button8Trigger": {
+    "type": "string",
+    "value": "manual"
+  },
+  "button8Method": {
+    "type": "string",
+    "value": "GET"
+  },
+  "button8Call": {
+    "type": "string",
+    "value": ""
+  },
+  "button8Payload": {
+    "type": "string",
+    "value": ""
+  },
+  "button9Enabled": {
+    "type": "boolean",
+    "value": false
+  },
+  "button9Action": {
+    "type": "string",
+    "value": ""
+  },
+  "button9Trigger": {
+    "type": "string",
+    "value": "manual"
+  },
+  "button9Method": {
+    "type": "string",
+    "value": "GET"
+  },
+  "button9Call": {
+    "type": "string",
+    "value": ""
+  },
+  "button9Payload": {
+    "type": "string",
+    "value": ""
+  },
+  "button10Enabled": {
+    "type": "boolean",
+    "value": false
+  },
+  "button10Action": {
+    "type": "string",
+    "value": ""
+  },
+  "button10Trigger": {
+    "type": "string",
+    "value": "manual"
+  },
+  "button10Method": {
+    "type": "string",
+    "value": "GET"
+  },
+  "button10Call": {
+    "type": "string",
+    "value": ""
+  },
+  "button10Payload": {
+    "type": "string",
+    "value": ""
+  },
+  "button11Enabled": {
+    "type": "boolean",
+    "value": false
+  },
+  "button11Action": {
+    "type": "string",
+    "value": ""
+  },
+  "button11Trigger": {
+    "type": "string",
+    "value": "manual"
+  },
+  "button11Method": {
+    "type": "string",
+    "value": "GET"
+  },
+  "button11Call": {
+    "type": "string",
+    "value": ""
+  },
+  "button11Payload": {
+    "type": "string",
+    "value": ""
+  },
+  "button12Enabled": {
+    "type": "boolean",
+    "value": false
+  },
+  "button12Action": {
+    "type": "string",
+    "value": ""
+  },
+  "button12Trigger": {
+    "type": "string",
+    "value": "manual"
+  },
+  "button12Method": {
+    "type": "string",
+    "value": "GET"
+  },
+  "button12Call": {
+    "type": "string",
+    "value": ""
+  },
+  "button12Payload": {
+    "type": "string",
+    "value": ""
+  }
+}

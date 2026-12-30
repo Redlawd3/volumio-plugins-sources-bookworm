@@ -1,372 +1,1221 @@
 {
   "page": {
-    "label": "TRANSLATE.PLUGIN_CONFIGURATION"
+    "label": "HTTP Caller Settings"
   },
   "sections": [
-   {
-      "id": "httpcaller",
+    {
+      "id": "section_http_caller",
       "element": "section",
-      "label": "httpcaller",
-      "icon": "fa-rss",
-      "onSave": {"type":"controller", "endpoint":"user_interface/httpcaller", "method":"saveSettings"},
+      "label": "Buttons Configuration",
+      "icon": "fa-globe",
+      "onSave": {
+        "type": "controller",
+        "endpoint": "user_interface/httpcaller",
+        "method": "saveSettings"
+      },
       "saveButton": {
-        "label": "TRANSLATE.SAVE",
+        "label": "Save",
         "data": [
-            "browseMenuTitle",
-            "button1Enabled",
-            "button1Call",
-            "button1Action",
-            "button2Enabled",
-            "button2Call",
-            "button2Action",
-            "button3Enabled",
-            "button3Call",
-            "button3Action",
-            "button4Enabled",
-            "button4Call",
-            "button4Action",
-            "button5Enabled",
-            "button5Call",
-            "button5Action",
-            "button6Enabled",
-            "button6Call",
-            "button6Action",
-            "button7Enabled",
-            "button7Call",
-            "button7Action",
-            "button8Enabled",
-            "button8Call",
-            "button8Action",
-            "button9Enabled",
-            "button9Call",
-            "button9Action",
-            "button10Enabled",
-            "button10Call",
-            "button10Action",
-            "button11Enabled",
-            "button11Call",
-            "button11Action",
-            "button12Enabled",
-            "button12Call",
-            "button12Action"
+          "browseMenuTitle",
+          "button1Enabled",
+          "button1Action",
+          "button1Trigger",
+          "button1Method",
+          "button1Call",
+          "button1Payload",
+          "button2Enabled",
+          "button2Action",
+          "button2Trigger",
+          "button2Method",
+          "button2Call",
+          "button2Payload",
+          "button3Enabled",
+          "button3Action",
+          "button3Trigger",
+          "button3Method",
+          "button3Call",
+          "button3Payload",
+          "button4Enabled",
+          "button4Action",
+          "button4Trigger",
+          "button4Method",
+          "button4Call",
+          "button4Payload",
+          "button5Enabled",
+          "button5Action",
+          "button5Trigger",
+          "button5Method",
+          "button5Call",
+          "button5Payload",
+          "button6Enabled",
+          "button6Action",
+          "button6Trigger",
+          "button6Method",
+          "button6Call",
+          "button6Payload",
+          "button7Enabled",
+          "button7Action",
+          "button7Trigger",
+          "button7Method",
+          "button7Call",
+          "button7Payload",
+          "button8Enabled",
+          "button8Action",
+          "button8Trigger",
+          "button8Method",
+          "button8Call",
+          "button8Payload",
+          "button9Enabled",
+          "button9Action",
+          "button9Trigger",
+          "button9Method",
+          "button9Call",
+          "button9Payload",
+          "button10Enabled",
+          "button10Action",
+          "button10Trigger",
+          "button10Method",
+          "button10Call",
+          "button10Payload",
+          "button11Enabled",
+          "button11Action",
+          "button11Trigger",
+          "button11Method",
+          "button11Call",
+          "button11Payload",
+          "button12Enabled",
+          "button12Action",
+          "button12Trigger",
+          "button12Method",
+          "button12Call",
+          "button12Payload"
         ]
       },
       "content": [
         {
           "id": "browseMenuTitle",
-          "type":"text",
+          "type": "text",
           "element": "input",
-          "doc": "TRANSLATE.MENUNAME_DOC",
-          "label": "TRANSLATE.MENUNAME_LBL",
-          "attributes": [ {"placeholder": "HTTP Caller"} ],
-          "value": ""
+          "label": "Browse Menu Title",
+          "value": "HTTP Caller"
         },
-          {
-            "id": "button1Enabled",
-            "element": "switch",
-            "label": "TRANSLATE.ENABLE1_LBL",
-            "doc": "TRANSLATE.ENABLE_DOC",
-            "value": false
+        {
+          "id": "button1Enabled",
+          "element": "switch",
+          "label": "Enable Button 1",
+          "value": false
+        },
+        {
+          "id": "button1Action",
+          "type": "text",
+          "element": "input",
+          "label": "Button 1 Label",
+          "value": "",
+          "visibleIf": {
+            "field": "button1Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button1Trigger",
+          "element": "select",
+          "label": "Button 1 Trigger",
+          "value": {
+            "value": "manual",
+            "label": "Manual Click Only"
           },
-          {
-            "id": "button1Call",
-            "type": "text",
-            "element": "input",
-            "label": "TRANSLATE.CALL_LBL",
-            "doc": "TRANSLATE.CALL_DOC",
-            "attributes": [ {"placeholder": "e.g.  http://192.168.1.xxx/V"} ],
-            "value": "",
-            "visibleIf": {"field": "button1Enabled", "value": true}
+          "options": [
+            {
+              "value": "manual",
+              "label": "Manual Click Only"
+            },
+            {
+              "value": "play",
+              "label": "Auto-Trigger on Play"
+            },
+            {
+              "value": "pause",
+              "label": "Auto-Trigger on Pause"
+            },
+            {
+              "value": "stop",
+              "label": "Auto-Trigger on Stop"
+            }
+          ],
+          "visibleIf": {
+            "field": "button1Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button1Method",
+          "element": "select",
+          "label": "Button 1 Method",
+          "value": {
+            "value": "GET",
+            "label": "GET"
           },
-          {
-            "id": "button1Action",
-            "type": "text",
-            "element": "input",
-            "label": "TRANSLATE.ACTION_LBL",
-            "doc": "TRANSLATE.ACTION_DOC",
-            "attributes": [ {"placeholder": "e.g. Volume UP"} ],
-            "value": "",
-            "visibleIf": {"field": "button1Enabled", "value": true}
+          "options": [
+            {
+              "value": "GET",
+              "label": "GET"
+            },
+            {
+              "value": "POST",
+              "label": "POST"
+            }
+          ],
+          "visibleIf": {
+            "field": "button1Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button1Call",
+          "type": "text",
+          "element": "input",
+          "label": "Button 1 URL",
+          "value": "",
+          "visibleIf": {
+            "field": "button1Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button1Payload",
+          "type": "text",
+          "element": "input",
+          "label": "Button 1 JSON Payload",
+          "value": "",
+          "visibleIf": {
+            "field": "button1Method",
+            "value": "POST"
+          }
+        },
+        {
+          "id": "button2Enabled",
+          "element": "switch",
+          "label": "Enable Button 2",
+          "value": false
+        },
+        {
+          "id": "button2Action",
+          "type": "text",
+          "element": "input",
+          "label": "Button 2 Label",
+          "value": "",
+          "visibleIf": {
+            "field": "button2Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button2Trigger",
+          "element": "select",
+          "label": "Button 2 Trigger",
+          "value": {
+            "value": "manual",
+            "label": "Manual Click Only"
           },
- {
-           "id": "button2Enabled",
-           "element": "switch",
-           "label": "TRANSLATE.ENABLE2_LBL",
-           "doc": "TRANSLATE.ENABLE_DOC",
-           "value": false
+          "options": [
+            {
+              "value": "manual",
+              "label": "Manual Click Only"
+            },
+            {
+              "value": "play",
+              "label": "Auto-Trigger on Play"
+            },
+            {
+              "value": "pause",
+              "label": "Auto-Trigger on Pause"
+            },
+            {
+              "value": "stop",
+              "label": "Auto-Trigger on Stop"
+            }
+          ],
+          "visibleIf": {
+            "field": "button2Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button2Call",
-           "type": "text", 
-           "element": "input",
-           "label": "TRANSLATE.CALL_LBL",
-           "doc": "TRANSLATE.CALL_DOC",
-           "value": "",
-           "visibleIf": {"field": "button2Enabled", "value": true}
+          "id": "button2Method",
+          "element": "select",
+          "label": "Button 2 Method",
+          "value": {
+            "value": "GET",
+            "label": "GET"
+          },
+          "options": [
+            {
+              "value": "GET",
+              "label": "GET"
+            },
+            {
+              "value": "POST",
+              "label": "POST"
+            }
+          ],
+          "visibleIf": {
+            "field": "button2Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button2Action",
-           "type": "text",
-           "element": "input",
-           "label": "TRANSLATE.ACTION_LBL",
-           "doc": "TRANSLATE.ACTION_DOC",
-           "value": "",
-           "visibleIf": {"field": "button2Enabled", "value": true}
+          "id": "button2Call",
+          "type": "text",
+          "element": "input",
+          "label": "Button 2 URL",
+          "value": "",
+          "visibleIf": {
+            "field": "button2Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button3Enabled",
-           "element": "switch",
-           "label": "TRANSLATE.ENABLE3_LBL",
-           "doc": "TRANSLATE.ENABLE_DOC",
-           "value": false
+          "id": "button2Payload",
+          "type": "text",
+          "element": "input",
+          "label": "Button 2 JSON Payload",
+          "value": "",
+          "visibleIf": {
+            "field": "button2Method",
+            "value": "POST"
+          }
         },
         {
-           "id": "button3Call",
-           "type": "text",
-           "element": "input",
-           "label": "TRANSLATE.CALL_LBL",
-           "doc": "TRANSLATE.CALL_DOC",
-           "value": "",
-           "visibleIf": {"field": "button3Enabled", "value": true}
+          "id": "button3Enabled",
+          "element": "switch",
+          "label": "Enable Button 3",
+          "value": false
         },
         {
-           "id": "button3Action",
-           "type": "text",
-           "element": "input",
-           "label": "TRANSLATE.ACTION_LBL",
-           "doc": "TRANSLATE.ACTION_DOC",
-           "value": "",
-           "visibleIf": {"field": "button3Enabled", "value": true}
+          "id": "button3Action",
+          "type": "text",
+          "element": "input",
+          "label": "Button 3 Label",
+          "value": "",
+          "visibleIf": {
+            "field": "button3Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button4Enabled",
-           "element": "switch",
-           "label": "TRANSLATE.ENABLE4_LBL",
-           "doc": "TRANSLATE.ENABLE_DOC",
-           "value": false
+          "id": "button3Trigger",
+          "element": "select",
+          "label": "Button 3 Trigger",
+          "value": {
+            "value": "manual",
+            "label": "Manual Click Only"
+          },
+          "options": [
+            {
+              "value": "manual",
+              "label": "Manual Click Only"
+            },
+            {
+              "value": "play",
+              "label": "Auto-Trigger on Play"
+            },
+            {
+              "value": "pause",
+              "label": "Auto-Trigger on Pause"
+            },
+            {
+              "value": "stop",
+              "label": "Auto-Trigger on Stop"
+            }
+          ],
+          "visibleIf": {
+            "field": "button3Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button4Call",
-           "type": "text", 
-           "element": "input",
-           "label": "TRANSLATE.CALL_LBL",
-           "doc": "TRANSLATE.CALL_DOC",
-           "value": "",
-           "visibleIf": {"field": "button4Enabled", "value": true}
+          "id": "button3Method",
+          "element": "select",
+          "label": "Button 3 Method",
+          "value": {
+            "value": "GET",
+            "label": "GET"
+          },
+          "options": [
+            {
+              "value": "GET",
+              "label": "GET"
+            },
+            {
+              "value": "POST",
+              "label": "POST"
+            }
+          ],
+          "visibleIf": {
+            "field": "button3Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button4Action",
-           "type": "text",
-           "element": "input",
-           "label": "TRANSLATE.ACTION_LBL",
-           "doc": "TRANSLATE.ACTION_DOC",
-           "value": "",
-           "visibleIf": {"field": "button4Enabled", "value": true}
-        },
-        {        
-           "id": "button5Enabled",
-           "element": "switch",
-           "label": "TRANSLATE.ENABLE5_LBL",
-           "doc": "TRANSLATE.ENABLE_DOC",
-           "value": false
+          "id": "button3Call",
+          "type": "text",
+          "element": "input",
+          "label": "Button 3 URL",
+          "value": "",
+          "visibleIf": {
+            "field": "button3Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button5Call",
-           "type": "text", 
-           "element": "input",
-           "label": "TRANSLATE.CALL_LBL",
-           "doc": "TRANSLATE.CALL_DOC",
-           "value": "",
-           "visibleIf": {"field": "button5Enabled", "value": true}
+          "id": "button3Payload",
+          "type": "text",
+          "element": "input",
+          "label": "Button 3 JSON Payload",
+          "value": "",
+          "visibleIf": {
+            "field": "button3Method",
+            "value": "POST"
+          }
         },
         {
-           "id": "button5Action",
-           "type": "text",
-           "element": "input",
-           "label": "TRANSLATE.ACTION_LBL",
-           "doc": "TRANSLATE.ACTION_DOC",
-           "value": "",
-           "visibleIf": {"field": "button5Enabled", "value": true}
+          "id": "button4Enabled",
+          "element": "switch",
+          "label": "Enable Button 4",
+          "value": false
         },
         {
-           "id": "button6Enabled",
-           "element": "switch",
-           "label": "TRANSLATE.ENABLE6_LBL",
-           "doc": "TRANSLATE.ENABLE_DOC",
-           "value": false
+          "id": "button4Action",
+          "type": "text",
+          "element": "input",
+          "label": "Button 4 Label",
+          "value": "",
+          "visibleIf": {
+            "field": "button4Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button6Call",
-           "type": "text", 
-           "element": "input",
-           "label": "TRANSLATE.CALL_LBL",
-           "doc": "TRANSLATE.CALL_DOC",
-           "value": "",
-           "visibleIf": {"field": "button6Enabled", "value": true}
+          "id": "button4Trigger",
+          "element": "select",
+          "label": "Button 4 Trigger",
+          "value": {
+            "value": "manual",
+            "label": "Manual Click Only"
+          },
+          "options": [
+            {
+              "value": "manual",
+              "label": "Manual Click Only"
+            },
+            {
+              "value": "play",
+              "label": "Auto-Trigger on Play"
+            },
+            {
+              "value": "pause",
+              "label": "Auto-Trigger on Pause"
+            },
+            {
+              "value": "stop",
+              "label": "Auto-Trigger on Stop"
+            }
+          ],
+          "visibleIf": {
+            "field": "button4Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button6Action",
-           "type": "text",
-           "element": "input",
-           "label": "TRANSLATE.ACTION_LBL",
-           "doc": "TRANSLATE.ACTION_DOC",
-           "value": "",
-           "visibleIf": {"field": "button6Enabled", "value": true}
+          "id": "button4Method",
+          "element": "select",
+          "label": "Button 4 Method",
+          "value": {
+            "value": "GET",
+            "label": "GET"
+          },
+          "options": [
+            {
+              "value": "GET",
+              "label": "GET"
+            },
+            {
+              "value": "POST",
+              "label": "POST"
+            }
+          ],
+          "visibleIf": {
+            "field": "button4Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button7Enabled",
-           "element": "switch",
-           "label": "TRANSLATE.ENABLE7_LBL",
-           "doc": "TRANSLATE.ENABLE_DOC",
-           "value": false
+          "id": "button4Call",
+          "type": "text",
+          "element": "input",
+          "label": "Button 4 URL",
+          "value": "",
+          "visibleIf": {
+            "field": "button4Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button7Call",
-           "type": "text", 
-           "element": "input",
-           "label": "TRANSLATE.CALL_LBL",
-           "doc": "TRANSLATE.CALL_DOC",
-           "value": "",
-           "visibleIf": {"field": "button7Enabled", "value": true}
+          "id": "button4Payload",
+          "type": "text",
+          "element": "input",
+          "label": "Button 4 JSON Payload",
+          "value": "",
+          "visibleIf": {
+            "field": "button4Method",
+            "value": "POST"
+          }
         },
         {
-           "id": "button7Action",
-           "type": "text",
-           "element": "input",
-           "label": "TRANSLATE.ACTION_LBL",
-           "doc": "TRANSLATE.ACTION_DOC",
-           "value": "",
-           "visibleIf": {"field": "button7Enabled", "value": true}
+          "id": "button5Enabled",
+          "element": "switch",
+          "label": "Enable Button 5",
+          "value": false
         },
         {
-           "id": "button8Enabled",
-           "element": "switch",
-           "label": "TRANSLATE.ENABLE8_LBL",
-           "doc": "TRANSLATE.ENABLE_DOC",
-           "value": false
+          "id": "button5Action",
+          "type": "text",
+          "element": "input",
+          "label": "Button 5 Label",
+          "value": "",
+          "visibleIf": {
+            "field": "button5Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button8Call",
-           "type": "text", 
-           "element": "input",
-           "label": "TRANSLATE.CALL_LBL",
-           "doc": "TRANSLATE.CALL_DOC",
-           "value": "",
-           "visibleIf": {"field": "button8Enabled", "value": true}
+          "id": "button5Trigger",
+          "element": "select",
+          "label": "Button 5 Trigger",
+          "value": {
+            "value": "manual",
+            "label": "Manual Click Only"
+          },
+          "options": [
+            {
+              "value": "manual",
+              "label": "Manual Click Only"
+            },
+            {
+              "value": "play",
+              "label": "Auto-Trigger on Play"
+            },
+            {
+              "value": "pause",
+              "label": "Auto-Trigger on Pause"
+            },
+            {
+              "value": "stop",
+              "label": "Auto-Trigger on Stop"
+            }
+          ],
+          "visibleIf": {
+            "field": "button5Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button8Action",
-           "type": "text",
-           "element": "input",
-           "label": "TRANSLATE.ACTION_LBL",
-           "doc": "TRANSLATE.ACTION_DOC",
-           "value": "",
-           "visibleIf": {"field": "button8Enabled", "value": true}
+          "id": "button5Method",
+          "element": "select",
+          "label": "Button 5 Method",
+          "value": {
+            "value": "GET",
+            "label": "GET"
+          },
+          "options": [
+            {
+              "value": "GET",
+              "label": "GET"
+            },
+            {
+              "value": "POST",
+              "label": "POST"
+            }
+          ],
+          "visibleIf": {
+            "field": "button5Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button9Enabled",
-           "element": "switch",
-           "label": "TRANSLATE.ENABLE9_LBL",
-           "doc": "TRANSLATE.ENABLE_DOC",
-           "value": false
+          "id": "button5Call",
+          "type": "text",
+          "element": "input",
+          "label": "Button 5 URL",
+          "value": "",
+          "visibleIf": {
+            "field": "button5Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button9Call",
-           "type": "text", 
-           "element": "input",
-           "label": "TRANSLATE.CALL_LBL",
-           "doc": "TRANSLATE.CALL_DOC",
-           "value": "",
-           "visibleIf": {"field": "button9Enabled", "value": true}
+          "id": "button5Payload",
+          "type": "text",
+          "element": "input",
+          "label": "Button 5 JSON Payload",
+          "value": "",
+          "visibleIf": {
+            "field": "button5Method",
+            "value": "POST"
+          }
         },
         {
-           "id": "button9Action",
-           "type": "text",
-           "element": "input",
-           "label": "TRANSLATE.ACTION_LBL",
-           "doc": "TRANSLATE.ACTION_DOC",
-           "value": "",
-           "visibleIf": {"field": "button9Enabled", "value": true}
+          "id": "button6Enabled",
+          "element": "switch",
+          "label": "Enable Button 6",
+          "value": false
         },
         {
-           "id": "button10Enabled",
-           "element": "switch",
-           "label": "TRANSLATE.ENABLE10_LBL",
-           "doc": "TRANSLATE.ENABLE_DOC",
-           "value": false
+          "id": "button6Action",
+          "type": "text",
+          "element": "input",
+          "label": "Button 6 Label",
+          "value": "",
+          "visibleIf": {
+            "field": "button6Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button10Call",
-           "type": "text", 
-           "element": "input",
-           "label": "TRANSLATE.CALL_LBL",
-           "doc": "TRANSLATE.CALL_DOC",
-           "value": "",
-           "visibleIf": {"field": "button10Enabled", "value": true}
+          "id": "button6Trigger",
+          "element": "select",
+          "label": "Button 6 Trigger",
+          "value": {
+            "value": "manual",
+            "label": "Manual Click Only"
+          },
+          "options": [
+            {
+              "value": "manual",
+              "label": "Manual Click Only"
+            },
+            {
+              "value": "play",
+              "label": "Auto-Trigger on Play"
+            },
+            {
+              "value": "pause",
+              "label": "Auto-Trigger on Pause"
+            },
+            {
+              "value": "stop",
+              "label": "Auto-Trigger on Stop"
+            }
+          ],
+          "visibleIf": {
+            "field": "button6Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button10Action",
-           "type": "text",
-           "element": "input",
-           "label": "TRANSLATE.ACTION_LBL",
-           "doc": "TRANSLATE.ACTION_DOC",
-           "value": "",
-           "visibleIf": {"field": "button10Enabled", "value": true}
-        },
-    {
-           "id": "button11Enabled",
-           "element": "switch",
-           "label": "TRANSLATE.ENABLE11_LBL",
-           "doc": "TRANSLATE.ENABLE_DOC",
-           "value": false
-        },
-        {
-           "id": "button11Call",
-           "type": "text", 
-           "element": "input",
-           "label": "TRANSLATE.CALL_LBL",
-           "doc": "TRANSLATE.CALL_DOC",
-           "value": "",
-           "visibleIf": {"field": "button11Enabled", "value": true}
+          "id": "button6Method",
+          "element": "select",
+          "label": "Button 6 Method",
+          "value": {
+            "value": "GET",
+            "label": "GET"
+          },
+          "options": [
+            {
+              "value": "GET",
+              "label": "GET"
+            },
+            {
+              "value": "POST",
+              "label": "POST"
+            }
+          ],
+          "visibleIf": {
+            "field": "button6Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button11Action",
-           "type": "text",
-           "element": "input",
-           "label": "TRANSLATE.ACTION_LBL",
-           "doc": "TRANSLATE.ACTION_DOC",
-           "value": "",
-           "visibleIf": {"field": "button11Enabled", "value": true}
+          "id": "button6Call",
+          "type": "text",
+          "element": "input",
+          "label": "Button 6 URL",
+          "value": "",
+          "visibleIf": {
+            "field": "button6Enabled",
+            "value": true
+          }
         },
         {
-           "id": "button12Enabled",
-           "element": "switch",
-           "label": "TRANSLATE.ENABLE12_LBL",
-           "doc": "TRANSLATE.ENABLE_DOC",
-           "value": false
+          "id": "button6Payload",
+          "type": "text",
+          "element": "input",
+          "label": "Button 6 JSON Payload",
+          "value": "",
+          "visibleIf": {
+            "field": "button6Method",
+            "value": "POST"
+          }
         },
         {
-           "id": "button12Call",
-           "type": "text", 
-           "element": "input",
-           "label": "TRANSLATE.CALL_LBL",
-           "doc": "TRANSLATE.CALL_DOC",
-           "value": "",
-           "visibleIf": {"field": "button12Enabled", "value": true}
+          "id": "button7Enabled",
+          "element": "switch",
+          "label": "Enable Button 7",
+          "value": false
         },
         {
-           "id": "button12Action",
-           "type": "text",
-           "element": "input",
-           "label": "TRANSLATE.ACTION_LBL",
-           "doc": "TRANSLATE.ACTION_DOC",
-           "value": "",
-           "visibleIf": {"field": "button12Enabled", "value": true}
+          "id": "button7Action",
+          "type": "text",
+          "element": "input",
+          "label": "Button 7 Label",
+          "value": "",
+          "visibleIf": {
+            "field": "button7Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button7Trigger",
+          "element": "select",
+          "label": "Button 7 Trigger",
+          "value": {
+            "value": "manual",
+            "label": "Manual Click Only"
+          },
+          "options": [
+            {
+              "value": "manual",
+              "label": "Manual Click Only"
+            },
+            {
+              "value": "play",
+              "label": "Auto-Trigger on Play"
+            },
+            {
+              "value": "pause",
+              "label": "Auto-Trigger on Pause"
+            },
+            {
+              "value": "stop",
+              "label": "Auto-Trigger on Stop"
+            }
+          ],
+          "visibleIf": {
+            "field": "button7Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button7Method",
+          "element": "select",
+          "label": "Button 7 Method",
+          "value": {
+            "value": "GET",
+            "label": "GET"
+          },
+          "options": [
+            {
+              "value": "GET",
+              "label": "GET"
+            },
+            {
+              "value": "POST",
+              "label": "POST"
+            }
+          ],
+          "visibleIf": {
+            "field": "button7Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button7Call",
+          "type": "text",
+          "element": "input",
+          "label": "Button 7 URL",
+          "value": "",
+          "visibleIf": {
+            "field": "button7Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button7Payload",
+          "type": "text",
+          "element": "input",
+          "label": "Button 7 JSON Payload",
+          "value": "",
+          "visibleIf": {
+            "field": "button7Method",
+            "value": "POST"
+          }
+        },
+        {
+          "id": "button8Enabled",
+          "element": "switch",
+          "label": "Enable Button 8",
+          "value": false
+        },
+        {
+          "id": "button8Action",
+          "type": "text",
+          "element": "input",
+          "label": "Button 8 Label",
+          "value": "",
+          "visibleIf": {
+            "field": "button8Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button8Trigger",
+          "element": "select",
+          "label": "Button 8 Trigger",
+          "value": {
+            "value": "manual",
+            "label": "Manual Click Only"
+          },
+          "options": [
+            {
+              "value": "manual",
+              "label": "Manual Click Only"
+            },
+            {
+              "value": "play",
+              "label": "Auto-Trigger on Play"
+            },
+            {
+              "value": "pause",
+              "label": "Auto-Trigger on Pause"
+            },
+            {
+              "value": "stop",
+              "label": "Auto-Trigger on Stop"
+            }
+          ],
+          "visibleIf": {
+            "field": "button8Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button8Method",
+          "element": "select",
+          "label": "Button 8 Method",
+          "value": {
+            "value": "GET",
+            "label": "GET"
+          },
+          "options": [
+            {
+              "value": "GET",
+              "label": "GET"
+            },
+            {
+              "value": "POST",
+              "label": "POST"
+            }
+          ],
+          "visibleIf": {
+            "field": "button8Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button8Call",
+          "type": "text",
+          "element": "input",
+          "label": "Button 8 URL",
+          "value": "",
+          "visibleIf": {
+            "field": "button8Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button8Payload",
+          "type": "text",
+          "element": "input",
+          "label": "Button 8 JSON Payload",
+          "value": "",
+          "visibleIf": {
+            "field": "button8Method",
+            "value": "POST"
+          }
+        },
+        {
+          "id": "button9Enabled",
+          "element": "switch",
+          "label": "Enable Button 9",
+          "value": false
+        },
+        {
+          "id": "button9Action",
+          "type": "text",
+          "element": "input",
+          "label": "Button 9 Label",
+          "value": "",
+          "visibleIf": {
+            "field": "button9Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button9Trigger",
+          "element": "select",
+          "label": "Button 9 Trigger",
+          "value": {
+            "value": "manual",
+            "label": "Manual Click Only"
+          },
+          "options": [
+            {
+              "value": "manual",
+              "label": "Manual Click Only"
+            },
+            {
+              "value": "play",
+              "label": "Auto-Trigger on Play"
+            },
+            {
+              "value": "pause",
+              "label": "Auto-Trigger on Pause"
+            },
+            {
+              "value": "stop",
+              "label": "Auto-Trigger on Stop"
+            }
+          ],
+          "visibleIf": {
+            "field": "button9Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button9Method",
+          "element": "select",
+          "label": "Button 9 Method",
+          "value": {
+            "value": "GET",
+            "label": "GET"
+          },
+          "options": [
+            {
+              "value": "GET",
+              "label": "GET"
+            },
+            {
+              "value": "POST",
+              "label": "POST"
+            }
+          ],
+          "visibleIf": {
+            "field": "button9Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button9Call",
+          "type": "text",
+          "element": "input",
+          "label": "Button 9 URL",
+          "value": "",
+          "visibleIf": {
+            "field": "button9Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button9Payload",
+          "type": "text",
+          "element": "input",
+          "label": "Button 9 JSON Payload",
+          "value": "",
+          "visibleIf": {
+            "field": "button9Method",
+            "value": "POST"
+          }
+        },
+        {
+          "id": "button10Enabled",
+          "element": "switch",
+          "label": "Enable Button 10",
+          "value": false
+        },
+        {
+          "id": "button10Action",
+          "type": "text",
+          "element": "input",
+          "label": "Button 10 Label",
+          "value": "",
+          "visibleIf": {
+            "field": "button10Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button10Trigger",
+          "element": "select",
+          "label": "Button 10 Trigger",
+          "value": {
+            "value": "manual",
+            "label": "Manual Click Only"
+          },
+          "options": [
+            {
+              "value": "manual",
+              "label": "Manual Click Only"
+            },
+            {
+              "value": "play",
+              "label": "Auto-Trigger on Play"
+            },
+            {
+              "value": "pause",
+              "label": "Auto-Trigger on Pause"
+            },
+            {
+              "value": "stop",
+              "label": "Auto-Trigger on Stop"
+            }
+          ],
+          "visibleIf": {
+            "field": "button10Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button10Method",
+          "element": "select",
+          "label": "Button 10 Method",
+          "value": {
+            "value": "GET",
+            "label": "GET"
+          },
+          "options": [
+            {
+              "value": "GET",
+              "label": "GET"
+            },
+            {
+              "value": "POST",
+              "label": "POST"
+            }
+          ],
+          "visibleIf": {
+            "field": "button10Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button10Call",
+          "type": "text",
+          "element": "input",
+          "label": "Button 10 URL",
+          "value": "",
+          "visibleIf": {
+            "field": "button10Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button10Payload",
+          "type": "text",
+          "element": "input",
+          "label": "Button 10 JSON Payload",
+          "value": "",
+          "visibleIf": {
+            "field": "button10Method",
+            "value": "POST"
+          }
+        },
+        {
+          "id": "button11Enabled",
+          "element": "switch",
+          "label": "Enable Button 11",
+          "value": false
+        },
+        {
+          "id": "button11Action",
+          "type": "text",
+          "element": "input",
+          "label": "Button 11 Label",
+          "value": "",
+          "visibleIf": {
+            "field": "button11Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button11Trigger",
+          "element": "select",
+          "label": "Button 11 Trigger",
+          "value": {
+            "value": "manual",
+            "label": "Manual Click Only"
+          },
+          "options": [
+            {
+              "value": "manual",
+              "label": "Manual Click Only"
+            },
+            {
+              "value": "play",
+              "label": "Auto-Trigger on Play"
+            },
+            {
+              "value": "pause",
+              "label": "Auto-Trigger on Pause"
+            },
+            {
+              "value": "stop",
+              "label": "Auto-Trigger on Stop"
+            }
+          ],
+          "visibleIf": {
+            "field": "button11Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button11Method",
+          "element": "select",
+          "label": "Button 11 Method",
+          "value": {
+            "value": "GET",
+            "label": "GET"
+          },
+          "options": [
+            {
+              "value": "GET",
+              "label": "GET"
+            },
+            {
+              "value": "POST",
+              "label": "POST"
+            }
+          ],
+          "visibleIf": {
+            "field": "button11Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button11Call",
+          "type": "text",
+          "element": "input",
+          "label": "Button 11 URL",
+          "value": "",
+          "visibleIf": {
+            "field": "button11Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button11Payload",
+          "type": "text",
+          "element": "input",
+          "label": "Button 11 JSON Payload",
+          "value": "",
+          "visibleIf": {
+            "field": "button11Method",
+            "value": "POST"
+          }
+        },
+        {
+          "id": "button12Enabled",
+          "element": "switch",
+          "label": "Enable Button 12",
+          "value": false
+        },
+        {
+          "id": "button12Action",
+          "type": "text",
+          "element": "input",
+          "label": "Button 12 Label",
+          "value": "",
+          "visibleIf": {
+            "field": "button12Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button12Trigger",
+          "element": "select",
+          "label": "Button 12 Trigger",
+          "value": {
+            "value": "manual",
+            "label": "Manual Click Only"
+          },
+          "options": [
+            {
+              "value": "manual",
+              "label": "Manual Click Only"
+            },
+            {
+              "value": "play",
+              "label": "Auto-Trigger on Play"
+            },
+            {
+              "value": "pause",
+              "label": "Auto-Trigger on Pause"
+            },
+            {
+              "value": "stop",
+              "label": "Auto-Trigger on Stop"
+            }
+          ],
+          "visibleIf": {
+            "field": "button12Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button12Method",
+          "element": "select",
+          "label": "Button 12 Method",
+          "value": {
+            "value": "GET",
+            "label": "GET"
+          },
+          "options": [
+            {
+              "value": "GET",
+              "label": "GET"
+            },
+            {
+              "value": "POST",
+              "label": "POST"
+            }
+          ],
+          "visibleIf": {
+            "field": "button12Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button12Call",
+          "type": "text",
+          "element": "input",
+          "label": "Button 12 URL",
+          "value": "",
+          "visibleIf": {
+            "field": "button12Enabled",
+            "value": true
+          }
+        },
+        {
+          "id": "button12Payload",
+          "type": "text",
+          "element": "input",
+          "label": "Button 12 JSON Payload",
+          "value": "",
+          "visibleIf": {
+            "field": "button12Method",
+            "value": "POST"
+          }
         }
       ]
-   }
+    }
   ]
 }
-
-
-
