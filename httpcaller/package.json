@@ -19,7 +19,8 @@
     "os": [
       "bookworm"
     ],
-    "changelog": "Add POST/JSON support, Play/Pause/Stop auto-triggers, hide disabled buttons"
+    "changelog": "Add POST/JSON support, Play/Pause/Stop auto-triggers, hide disabled buttons",
+    "details": "Trigger up to 12 customizable HTTP GET or POST requests from the Volumio Browse menu or automatically on Play/Pause/Stop."
   },
   "dependencies": {
     "axios": "^1.6.0",
